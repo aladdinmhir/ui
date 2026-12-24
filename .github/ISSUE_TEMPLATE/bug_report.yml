@@ -1,0 +1,41 @@
+name: Bug report
+description: Something doesn't work the way it should
+title: "[bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for telling us. Please look through the open issues first, in case it's there already.
+  - type: input
+    id: component
+    attributes:
+      label: Which component, chart or block?
+      placeholder: Date picker
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What goes wrong?
+      description: Say what you expected, and what happens instead. A picture or a short video helps a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it?
+      description: The steps, or the smallest piece of code that shows it. A link to a StackBlitz or a repository is even better.
+      placeholder: |
+        1. Open the date picker
+        2. Press Page Down
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where does it happen?
+      description: The browser, the device, and what your project is built with.
+      placeholder: Safari 26 on an iPhone, Next.js 16
+    validations:
+      required: true

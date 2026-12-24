@@ -1,0 +1,1097 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "ui",
+  "homepage": "https://github.com/aladdinmhir/ui",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Theme",
+      "description": "The library's own colors and corner radius, in light and dark.",
+      "docs": "Optional. Without it, the components use the colors your project already has.",
+      "cssVars": {
+        "light": {
+          "radius": "0.625rem",
+          "background": "#ffffff",
+          "foreground": "#0e0e0e",
+          "card": "#ffffff",
+          "card-foreground": "#0e0e0e",
+          "popover": "#ffffff",
+          "popover-foreground": "#0e0e0e",
+          "primary": "#0e0e0e",
+          "primary-foreground": "#ffffff",
+          "secondary": "#f2f2f2",
+          "secondary-foreground": "#0e0e0e",
+          "muted": "#f2f2f2",
+          "muted-foreground": "#5f5f5f",
+          "accent": "#f2f2f2",
+          "accent-foreground": "#0e0e0e",
+          "destructive": "#c9211e",
+          "border": "#e6e6e6",
+          "input": "#949494",
+          "ring": "#1f5eff"
+        },
+        "dark": {
+          "background": "#0e0e0e",
+          "foreground": "#f5f5f5",
+          "card": "#171717",
+          "card-foreground": "#f5f5f5",
+          "popover": "#171717",
+          "popover-foreground": "#f5f5f5",
+          "primary": "#f5f5f5",
+          "primary-foreground": "#0e0e0e",
+          "secondary": "#262626",
+          "secondary-foreground": "#f5f5f5",
+          "muted": "#222222",
+          "muted-foreground": "#a3a3a3",
+          "accent": "#262626",
+          "accent-foreground": "#f5f5f5",
+          "destructive": "#ff7b72",
+          "border": "#2e2e2e",
+          "input": "#6b6b6b",
+          "ring": "#6b93ff"
+        }
+      }
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Runs an action, with five looks, four sizes and a loading state.",
+      "categories": ["actions"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [{ "path": "src/ui/button.tsx", "type": "registry:ui" }],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "Something happens on the current page: saving, sending, deleting, opening a dialog.",
+          "Submitting a form. Add type=\"submit\", because the default is type=\"button\"."
+        ],
+        "whenNotToUse": [
+          "Going to another page. Use a link with className={buttonClassName()} instead.",
+          "Switching between views in the same place. Use tabs.",
+          "Turning a setting on or off. Use switch."
+        ],
+        "rules": [
+          "Use the default variant once per view, for the main action. Use secondary, outline or ghost for the rest.",
+          "Keep the destructive variant for actions that delete or cannot be undone.",
+          "Set loading while a request runs. Do not swap the text for \"Loading...\" yourself.",
+          "size=\"icon\" requires an aria-label that says what the button does."
+        ],
+        "accessibility": [
+          "Works with Enter and Space.",
+          "Keeps keyboard focus and its name while loading."
+        ]
+      }
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A single-line text box with its label, help text and error message built in.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/input.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Short free text: a name, an email address, a search."],
+        "whenNotToUse": [
+          "Picking from a known list of options. Use select.",
+          "Text longer than one line. Use textarea.",
+          "A password. Use password-input.",
+          "An amount that people count up or down. Use number-input."
+        ],
+        "rules": [
+          "Pass label. Use aria-label only when there is no room for a visible label, such as a search box in a toolbar.",
+          "Pass error as a string to show it. Do not add your own error text under the input.",
+          "Say how to fix the problem in error: \"Enter an email address with an @.\", not \"Invalid email\".",
+          "Set type and autoComplete, so phones show the right keyboard and browsers can fill it in.",
+          "Do not use placeholder instead of label. It disappears when someone types.",
+          "To show required and type checks under the input, wrap the fields in Form from \"@base-ui/react/form\". A plain form shows the browser's popup instead."
+        ],
+        "accessibility": [
+          "The label, description and error are linked to the text box.",
+          "An error marks the text box as invalid for screen readers."
+        ]
+      }
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Switches between related views in the same place, with a sliding highlight.",
+      "categories": ["navigation"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [{ "path": "src/ui/tabs.tsx", "type": "registry:ui" }],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Two to six related views where people look at one at a time, such as settings sections."],
+        "whenNotToUse": [
+          "Moving between pages with their own address. Use links in a nav.",
+          "Choosing a value in a form. Use select.",
+          "Steps that must be done in order."
+        ],
+        "rules": [
+          "Every TabsTrigger value needs a TabsContent with the same value.",
+          "Set defaultValue on Tabs, or value with onValueChange.",
+          "TabsList requires an aria-label that names the group.",
+          "Keep tab names to one or two words."
+        ],
+        "accessibility": [
+          "Arrow keys move between tabs, Home and End jump to the first and last.",
+          "The highlight stops sliding for people who ask for less motion."
+        ]
+      }
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A window over the page for a short task or a decision. Sits at the bottom on phones.",
+      "categories": ["overlays"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/dialog.tsx", "type": "registry:ui" },
+        { "path": "src/ui/scroll.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "A short task that belongs to the current page, such as renaming something.",
+          "Confirming an action that is hard to undo."
+        ],
+        "whenNotToUse": [
+          "Long forms or several steps. Use a page.",
+          "Short messages that need no answer. Use toast.",
+          "Filters or details that belong to the page behind it. Use drawer."
+        ],
+        "rules": [
+          "DialogContent requires title. Write it as the task: \"Rename project\".",
+          "Put the buttons in footer, with the main action last.",
+          "For a form, put the form in the body with an id, and give the submit button form with the same id.",
+          "Use render to turn a Button into the trigger: <DialogTrigger render={<Button />}>Edit</DialogTrigger>. Never put a Button inside DialogTrigger.",
+          "On a confirmation, name the action on the button: \"Delete project\", not \"OK\"."
+        ],
+        "accessibility": [
+          "Focus moves into the dialog, stays there, and returns to the trigger on close.",
+          "Closes with Escape, the corner button or a click outside."
+        ]
+      }
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Picks one option from a list, with its label, help text and error message built in.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/select.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" },
+        { "path": "src/ui/scroll.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Picking one of about four to fifteen known options."],
+        "whenNotToUse": [
+          "Two or three options with room to show them all. Use radio-group.",
+          "Long lists people need to search. Use search-select.",
+          "Running actions from a menu. Use menu."
+        ],
+        "rules": [
+          "Pass the choices in options as { value, label }. Do not write option elements as children.",
+          "Pass label. Use aria-label only when there is no room for a visible label.",
+          "onValueChange receives the value first, not an event. It can be null.",
+          "Set name to include the choice when a form is submitted."
+        ],
+        "accessibility": [
+          "Opens with Enter, Space or the arrow keys, and typing jumps to a matching option.",
+          "The label, description and error are linked to the control."
+        ]
+      }
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Rows and columns, with sorting, ticking and a loading state built in.",
+      "categories": ["content"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/table.tsx", "type": "registry:ui" },
+        { "path": "src/ui/checkbox.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "Many things with the same facts, such as invoices, people or orders, that people look through or compare."
+        ],
+        "whenNotToUse": [
+          "Placing things next to each other on a page. Use a CSS grid.",
+          "A few facts about one thing. Use a plain list."
+        ],
+        "rules": [
+          "Pass columns and rows. Do not write table elements as children.",
+          "Set sort on the columns people look things up by. Use a function when the value is not under key: sort: (row) => row.customer.name.",
+          "Set align=\"right\" on numbers and prices, and format them in cell.",
+          "Without onSortChange it sorts only the rows it has. When the rest is on a server, pass onSortChange and sort there.",
+          "To let people tick rows, pass selected, onSelectedChange and rowLabel together.",
+          "Say in emptyText why there is nothing, and what to do next."
+        ],
+        "accessibility": [
+          "Screen readers say which column it is sorted by, and which way.",
+          "When it is wider than its box, it takes the keyboard focus, so the arrow keys can scroll it."
+        ]
+      }
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Picks a number by dragging, or a range with two thumbs.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/slider.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["A number where being close is enough: volume, brightness, a price range."],
+        "whenNotToUse": [
+          "An exact number, such as an age or an amount. Use number-input.",
+          "Two to five steps. Use radio-group."
+        ],
+        "rules": [
+          "Pass one number for one thumb, or two numbers for a range, in defaultValue or in value with onValueChange.",
+          "Set min, max and step, so that every step means something. The default is 0 to 100 in steps of 1.",
+          "Pass format for money, percent or units: format={{ style: \"currency\", currency: \"EUR\" }}. Do not write the number next to it yourself.",
+          "onValueChange runs all the time while it is dragged. Save in onValueCommitted, which runs once it is let go."
+        ],
+        "accessibility": [
+          "The arrow keys move it by a step, and Home and End jump to both ends.",
+          "The two thumbs of a range have names of their own. Translate them with thumbLabels."
+        ]
+      }
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A box to tick, or a list of them, with labels, help text and errors built in.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/checkbox.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "As many picks as people like from a short list, with CheckboxGroup.",
+          "One yes or no that is sent with a form, such as accepting the terms."
+        ],
+        "whenNotToUse": [
+          "Something that counts right away, without a save button. Use switch.",
+          "Picking only one. Use radio-group."
+        ],
+        "rules": [
+          "Write the label so that a tick means yes: \"Send me news\", not \"Do not send me news\".",
+          "For more than one box, use CheckboxGroup with options. Do not stack single Checkbox components.",
+          "CheckboxGroup gives onValueChange the list of ticked values. Checkbox takes checked, defaultChecked and onCheckedChange.",
+          "To let people tick everything at once, pass the text for that box in selectAll."
+        ],
+        "accessibility": [
+          "Space ticks the box, and pressing the label works too.",
+          "The box for everything says when only some of them are ticked."
+        ]
+      }
+    },
+    {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number input",
+      "description": "A number with a minus and a plus next to it. Typing works too.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/number-input.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "A small number that people change by one or two, such as guests or a quantity.",
+          "An exact amount, such as a price or a weight."
+        ],
+        "whenNotToUse": [
+          "Numbers that are not amounts, such as phone numbers and postcodes. Use input.",
+          "A number where being close is enough. Use slider."
+        ],
+        "rules": [
+          "Set min and max. The buttons stop there, and a typed number that is out of range moves back in.",
+          "onValueChange receives a number, or null when the box is empty. It is never a string.",
+          "Pass format for money, percent or units: format={{ style: \"currency\", currency: \"EUR\" }}.",
+          "Set step to what one press should change."
+        ],
+        "accessibility": [
+          "The up and down arrow keys change the number.",
+          "Both buttons have a name. Translate them with decreaseLabel and increaseLabel."
+        ]
+      }
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "The picture of a person, or their initials until there is one.",
+      "categories": ["content"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [{ "path": "src/ui/avatar.tsx", "type": "registry:ui" }],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Showing who wrote, owns or shares something."],
+        "whenNotToUse": ["Logos and pictures of things. Use a plain image."],
+        "rules": [
+          "Always pass name, also when there is an image. The initials come from it.",
+          "Write the name next to it. Without room for that, put it in the label of the button or link around it.",
+          "Change the size with className: className=\"size-8 text-xs\"."
+        ],
+        "accessibility": ["Screen readers skip it, because the name next to it says the same."]
+      }
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio group",
+      "description": "Picks one of a few options that are all in view, as a list or as cards.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/radio-group.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Two to five options where seeing them all helps people decide, such as delivery or a plan."],
+        "whenNotToUse": [
+          "More than about five options. Use select.",
+          "Picking more than one, or a single yes or no. Use checkbox."
+        ],
+        "rules": [
+          "Pass the choices in options as { value, label }. Do not write radio elements as children.",
+          "Set defaultValue to what most people pick. Leave it out only when they really have to decide, and set required.",
+          "Use variant=\"cards\" when the options need a description or a price. hint is the short text on the right.",
+          "Set name to include the choice when a form is submitted."
+        ],
+        "accessibility": [
+          "The arrow keys move between the options and pick them.",
+          "The label, description and error are linked to the options."
+        ]
+      }
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "One or two words about the thing next to it, like Paid, New or a number.",
+      "categories": ["content"],
+      "dependencies": ["cn@^0.5.2"],
+      "files": [{ "path": "src/ui/badge.tsx", "type": "registry:ui" }],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "The state of something: paid, waiting, live.",
+          "A number next to a name, such as unread messages."
+        ],
+        "whenNotToUse": ["Something people press. Use button.", "A message that needs a sentence. Use alert."],
+        "rules": [
+          "Keep it to one or two words.",
+          "Give every state the same color in the whole app, and always write the word too. A color alone says nothing to people who cannot see it.",
+          "The default variant fills with the color. With secondary or outline, color only adds a dot.",
+          "Set pulse only for something that is going on right now."
+        ],
+        "accessibility": ["Screen readers read its text and skip the dot."]
+      }
+    },
+    {
+      "name": "search-select",
+      "type": "registry:ui",
+      "title": "Search select",
+      "description": "A Select for long lists. People type a few letters to find their option.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/search-select.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" },
+        { "path": "src/ui/scroll.tsx", "type": "registry:ui" },
+        { "path": "src/ui/search.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["More than about fifteen options: countries, cities, time zones, people."],
+        "whenNotToUse": ["Short lists. Use select.", "Running actions. Use command-menu."],
+        "rules": [
+          "Pass the choices in options as { value, label }. label has to be a string, because that is what people search.",
+          "Put other words that people may type in keywords, such as \"Munich\" for München.",
+          "Put the options most people pick first. At most 100 show at a time, or your limit, and the search finds the rest.",
+          "onValueChange receives the value first, not an event. It can be null."
+        ],
+        "accessibility": [
+          "People can type while the arrow keys move through the options.",
+          "The label, description and error are linked to the control."
+        ]
+      }
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Turns something on or off, and it counts right away.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/switch.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["A setting that works the moment it is switched, such as notifications."],
+        "whenNotToUse": [
+          "Anything that only counts after a save or send button. Use checkbox.",
+          "Choosing between two named things, such as monthly or yearly. Use radio-group."
+        ],
+        "rules": [
+          "Write in label what is on: \"Show my name\". Not \"On\" or \"Off\".",
+          "Save in onCheckedChange. When saving fails, switch it back and say so."
+        ],
+        "accessibility": [
+          "Works with Space and Enter, and pressing the label works too.",
+          "Screen readers say whether it is on or off."
+        ]
+      }
+    },
+    {
+      "name": "code-input",
+      "type": "registry:ui",
+      "title": "Code input",
+      "description": "Boxes for the code from an email or an app. Pasting fills them all.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/code-input.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["A short code that people get in a message or an app, to show that it is really them."],
+        "whenNotToUse": ["Passwords. Use password-input.", "Codes with no fixed length, such as a voucher. Use input."],
+        "rules": [
+          "Set length to the number of characters. The default is 6.",
+          "Check the code in onComplete, so nobody has to press a button after the last digit.",
+          "It takes digits only. For letters as well, set validationType=\"alphanumeric\".",
+          "When the code is wrong, pass error and say what to do next.",
+          "Always offer a way to get a new code."
+        ],
+        "accessibility": [
+          "Phones can offer the code from a text message.",
+          "Every box says its place, like \"Character 2 of 6\". Translate that with boxLabel."
+        ]
+      }
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "Picks a day, or a first and a last day, from a month that opens.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/date-picker.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "A day that people look up in a calendar: a booking, a deadline, a delivery.",
+          "A first and a last day, with DateRangePicker."
+        ],
+        "whenNotToUse": ["A time of day, or rough choices such as today, this week and last month. Use select."],
+        "rules": [
+          "Values are Date objects at midnight where the person is. Do not call toISOString on them, which can end up on another day. A form sends them as 2026-12-24.",
+          "Set min and max when only some days make sense, and isDayOff for days nobody can pick: isDayOff={(day) => day.getDay() === 0}.",
+          "In another language, pass locale, placeholder and labels.",
+          "A week starts on Monday. For the United States, set weekStartsOn={0}.",
+          "DateRangePicker runs onValueChange with { from, to } once both days are picked."
+        ],
+        "accessibility": [
+          "The arrow keys move by a day or a week, and Page Up and Page Down by a month.",
+          "Screen readers read every day as a whole date, and say which ones cannot be picked."
+        ]
+      }
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A small box next to its button, for a few details or controls.",
+      "categories": ["overlays"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/popover.tsx", "type": "registry:ui" },
+        { "path": "src/ui/scroll.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["A few details or controls that belong to one button, such as sharing something."],
+        "whenNotToUse": [
+          "A list of actions. Use menu.",
+          "The name of an icon. Use tooltip.",
+          "Something people have to finish first. Use dialog."
+        ],
+        "rules": [
+          "PopoverContent requires title, or aria-label when there is no title in view.",
+          "Use render to turn a Button into the trigger: <PopoverTrigger render={<Button />}>Share</PopoverTrigger>. Never put a Button inside PopoverTrigger.",
+          "Keep it to one small task."
+        ],
+        "accessibility": [
+          "Focus moves into it when it opens, and returns to the button when it closes.",
+          "Closes with Escape or a press next to it."
+        ]
+      }
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message that stays on the page, right where it matters.",
+      "categories": ["feedback"],
+      "dependencies": ["cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/alert.tsx", "type": "registry:ui" },
+        { "path": "src/ui/tone-icon.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "Something people should know before they go on: a card that expires, a page that is out of date, a save that failed."
+        ],
+        "whenNotToUse": [
+          "Saying for a moment that something worked. Use toast.",
+          "A mistake in one field. Pass error to that field.",
+          "Something people have to answer first. Use dialog."
+        ],
+        "rules": [
+          "Say what is going on in title, in a few words. children says what it means and what to do.",
+          "Pick tone by meaning: info, success, warning when something will go wrong, and danger when it did.",
+          "Offer one action at most, as a small Button or a link.",
+          "Pass onDismiss only when the message can wait. It adds a close button, and runs once the message is gone."
+        ],
+        "accessibility": [
+          "danger is read out as soon as it shows up, and the others when there is a pause.",
+          "Every tone has a shape of its own, so nobody has to tell the colors apart."
+        ]
+      }
+    },
+    {
+      "name": "breadcrumbs",
+      "type": "registry:ui",
+      "title": "Breadcrumbs",
+      "description": "Shows where a page is, and the way back up.",
+      "categories": ["navigation"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/breadcrumbs.tsx", "type": "registry:ui" },
+        { "path": "src/ui/menu.tsx", "type": "registry:ui" },
+        { "path": "src/ui/keys.tsx", "type": "registry:ui" },
+        { "path": "src/ui/scroll.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Pages that are three or more levels deep, such as the settings of a project in a team."],
+        "whenNotToUse": [
+          "The steps of a form. They say where a page is, not how far someone got.",
+          "Switching between views of one thing. Use tabs."
+        ],
+        "rules": [
+          "Pass items from the top down. The last one is the page people are on, so leave out its href.",
+          "Use the same names as the titles of the pages.",
+          "With a router, pass its link in render: { label: \"Projects\", render: <Link to=\"/projects\" /> }.",
+          "From five items on, the ones in the middle move into a small menu. Change that with maxItems."
+        ],
+        "accessibility": ["Screen readers get a list of links with a name, and hear which one is the current page."]
+      }
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A text box for more than one line. It grows with the text.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/textarea.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" },
+        { "path": "src/ui/scroll.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Text of a sentence or more: a message, a description, feedback."],
+        "whenNotToUse": ["One line, such as a name or an email address. Use input."],
+        "rules": [
+          "Pass label. Use aria-label only when there is no room for a visible label.",
+          "Pass error as a string to show it. Do not add your own error text under the box.",
+          "It grows up to 240 pixels and scrolls after that. Set other sizes with inputClassName: inputClassName=\"min-h-32 max-h-96\".",
+          "With maxLength, say in description how much room is left."
+        ],
+        "accessibility": ["The label, description and error are linked to the text box."]
+      }
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "Actions that open from a button, with shortcuts, checks and a second level.",
+      "categories": ["actions", "overlays"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/menu.tsx", "type": "registry:ui" },
+        { "path": "src/ui/keys.tsx", "type": "registry:ui" },
+        { "path": "src/ui/scroll.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Actions that do not each need a button of their own, such as rename, copy and delete."],
+        "whenNotToUse": [
+          "Picking a value in a form. Use select.",
+          "The main action of a page. Use button.",
+          "The main links of a website. Write them out in a nav."
+        ],
+        "rules": [
+          "Use render to turn a Button into the trigger: <MenuTrigger render={<Button />}>Actions</MenuTrigger>. Never put a Button inside MenuTrigger.",
+          "MenuItem runs something in onClick. To go to another page, use MenuLink with href, or with render for your router's link.",
+          "Put a destructive item last, after a MenuSeparator, and ask once more in a Dialog when nobody can undo it.",
+          "Keep what is ticked or picked in your own state, because a closed menu remembers nothing. MenuCheckboxItem takes checked and onCheckedChange, MenuRadioGroup takes value and onValueChange.",
+          "shortcut only shows the keys. The app still has to listen for them.",
+          "One level of MenuSub is enough."
+        ],
+        "accessibility": [
+          "The arrow keys move through it, typing jumps to a match, and Escape closes it.",
+          "Focus returns to the button when it closes."
+        ]
+      }
+    },
+    {
+      "name": "command-menu",
+      "type": "registry:ui",
+      "title": "Command menu",
+      "description": "A search for everything your app can do. It opens with Ctrl K.",
+      "categories": ["actions", "navigation"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/command-menu.tsx", "type": "registry:ui" },
+        { "path": "src/ui/keys.tsx", "type": "registry:ui" },
+        { "path": "src/ui/scroll.tsx", "type": "registry:ui" },
+        { "path": "src/ui/search.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["An app with many pages and actions, for people who use it every day."],
+        "whenNotToUse": [
+          "Searching texts, products or files. Give those a page with results.",
+          "Picking a value in a form. Use search-select."
+        ],
+        "rules": [
+          "Put it in the app once, in the layout. It listens for Ctrl K, or ⌘ K on a Mac.",
+          "Pass trigger as well, so people who do not know the keys can find it.",
+          "Write commands as { label, onSelect } or { label, href }. Every label has to be different.",
+          "Put other words that people may type in keywords, such as \"billing\" for Invoices.",
+          "shortcut only shows the keys. The app still has to listen for them."
+        ],
+        "accessibility": [
+          "People can type while the arrow keys move through the commands, and Enter runs one.",
+          "Closes with Escape, the close button or a press next to it, and focus returns to where it was."
+        ]
+      }
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Goes through a long list, page by page. Phones show the place instead of all numbers.",
+      "categories": ["navigation"],
+      "dependencies": ["cn@^0.5.2"],
+      "files": [{ "path": "src/ui/pagination.tsx", "type": "registry:ui" }],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "Long lists where people look for something or come back to a place, such as orders or search results."
+        ],
+        "whenNotToUse": ["Lists that fit on one page.", "Steps that have to be done in order."],
+        "rules": [
+          "The first page is 1. Keep page in state with onPageChange, or in the address with hrefFor.",
+          "On pages that search engines should find, pass hrefFor, so every page is a real link: hrefFor={(page) => `?page=${page}`}.",
+          "Scroll back to the top of the list when the page changes.",
+          "In a Table, pass it in footer."
+        ],
+        "accessibility": [
+          "It has a name, and screen readers hear which page is the current one.",
+          "The arrows stay where they are at both ends, so the focus never gets lost."
+        ]
+      }
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Shows how far something is that takes a while.",
+      "categories": ["feedback"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/progress.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "Something that takes longer than a few seconds, such as an upload or an import.",
+          "How much of something is done or used up, such as storage."
+        ],
+        "whenNotToUse": [
+          "A short wait after a press. Use button with loading.",
+          "A page that is still loading. Show gray shapes where the content will be."
+        ],
+        "rules": [
+          "value goes from 0 to 100, or to max. Pass null while nobody can tell how far it is.",
+          "Never let it jump back.",
+          "Say in label what is going on: \"Uploading 3 photos\"."
+        ],
+        "accessibility": ["Screen readers can read the label and how far it is."]
+      }
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File upload",
+      "description": "A box to drop files into, with small pictures, checks and progress.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/file-upload.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Handing over files: photos, a contract, a list to import."],
+        "whenNotToUse": ["Text that people could type or paste. Use textarea."],
+        "rules": [
+          "It only collects the files. Upload them in onFilesChange, or set name and let a form send them.",
+          "Say in description what people can pick and how large it may be, and set the same limits with accept and maxMegabytes.",
+          "Set multiple for more than one file. Without it, a new file takes the place of the old one.",
+          "Show how far each upload is with progress={(file) => percent}.",
+          "Check the type and the size on the server again."
+        ],
+        "accessibility": [
+          "Works with the keyboard, which opens the file picker of the device.",
+          "Every file has a button to remove it, with the name of the file in it."
+        ]
+      }
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Questions or headings that open when they are pressed.",
+      "categories": ["content"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [{ "path": "src/ui/accordion.tsx", "type": "registry:ui" }],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "Answers of which most people only need one, such as frequent questions.",
+          "Details that would make a page too long."
+        ],
+        "whenNotToUse": [
+          "Something everyone should read. Put it on the page.",
+          "Views of one thing that people switch between. Use tabs."
+        ],
+        "rules": [
+          "Put the question or heading in title, and what opens in children.",
+          "To open one from the start, give it a value and pass that in a list: defaultValue={[\"returns\"]}.",
+          "Set multiple to let people open more than one at a time.",
+          "The titles are h3 headings, so put an h2 above them."
+        ],
+        "accessibility": [
+          "Works with Tab, Enter and Space.",
+          "The search of the browser finds closed text too, and opens it."
+        ]
+      }
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "A short message in the corner that goes away by itself.",
+      "categories": ["feedback"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/toast.tsx", "type": "registry:ui" },
+        { "path": "src/ui/tone-icon.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Saying that something worked: saved, sent, copied.", "Letting people undo what they just did."],
+        "whenNotToUse": [
+          "Something people must not miss. Use alert.",
+          "A question that needs an answer. Use dialog.",
+          "A mistake in a form. Pass error to that field."
+        ],
+        "rules": [
+          "Put <Toaster /> in the app once, in the layout. Then call toast(\"Link copied\") from any event or effect.",
+          "It is gone after five seconds. Never put something in it that people have to write down.",
+          "Offer one action at most, such as Undo, and make sure there is another way to do the same.",
+          "For something that takes a while, use toast.promise. The same message then says how it ended.",
+          "When something failed, set tone=\"danger\" and say what to do next."
+        ],
+        "accessibility": [
+          "Screen readers read it out, and the focus stays where it is.",
+          "It waits while the mouse or the focus is on it. F6 jumps to it."
+        ]
+      }
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that slides in from the side or the bottom. A swipe closes it.",
+      "categories": ["overlays"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/drawer.tsx", "type": "registry:ui" },
+        { "path": "src/ui/scroll.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "Filters or details that belong to the page behind it.",
+          "On phones, what stands next to the content on a larger screen, such as a menu."
+        ],
+        "whenNotToUse": [
+          "A short question or a last check. Use dialog.",
+          "A few details next to a button. Use popover.",
+          "Long forms. Use a page."
+        ],
+        "rules": [
+          "DrawerContent requires title. Say what is inside: \"Filters\".",
+          "Set side on Drawer: right for details and filters, left for a menu, bottom for a few choices on a phone.",
+          "Put the buttons in footer, with the main action last.",
+          "Use render to turn a Button into the trigger: <DrawerTrigger render={<Button />}>Filters</DrawerTrigger>. Never put a Button inside DrawerTrigger."
+        ],
+        "accessibility": [
+          "Focus moves into it, stays there, and returns to the trigger on close.",
+          "Closes with Escape, the corner button, a press next to it or a swipe."
+        ]
+      }
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A few words about a button, while the mouse or the keyboard is on it.",
+      "categories": ["overlays"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/tooltip.tsx", "type": "registry:ui" },
+        { "path": "src/ui/keys.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Naming a button that is only an icon, together with its shortcut."],
+        "whenNotToUse": [
+          "Anything people need to know. Phones never show it, so write it on the page.",
+          "Links, buttons or more than a few words. Use popover."
+        ],
+        "rules": [
+          "The button inside still needs a name of its own, such as aria-label. Screen readers do not get the tooltip.",
+          "Pass exactly one button or link as the child. Plain text cannot take the focus.",
+          "Put TooltipProvider around a toolbar or the whole app, so the next one shows up without a wait."
+        ],
+        "accessibility": ["It shows up for the keyboard too, and Escape closes it."]
+      }
+    },
+    {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password input",
+      "description": "A password box that can show what was typed, and says when Caps Lock is on.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/password-input.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Logging in, and choosing a new password."],
+        "whenNotToUse": ["The code from an email or an app. Use code-input."],
+        "rules": [
+          "Set autoComplete to \"current-password\" for logging in and to \"new-password\" for a new one, so password managers can help.",
+          "Say in description what a new password needs, before anyone types.",
+          "Do not ask for the same password twice. People can look at it with the eye."
+        ],
+        "accessibility": [
+          "The eye says whether the password is in view.",
+          "Screen readers are told when Caps Lock is on."
+        ]
+      }
+    },
+    {
+      "name": "contribution-graph",
+      "type": "registry:ui",
+      "title": "Contribution graph",
+      "description": "A year of days at a glance. The busier a day was, the bigger its mark.",
+      "categories": ["charts"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/contribution-graph.tsx", "type": "registry:ui" },
+        { "path": "src/ui/chart-parts.tsx", "type": "registry:ui" },
+        { "path": "src/ui/tabs.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "How often something happened, day by day, over months or years: code, workouts, posts.",
+          "A profile, to show how active someone is."
+        ],
+        "whenNotToUse": [
+          "Exact numbers that people look up or compare. Use table.",
+          "The parts of a whole. Use pie-chart.",
+          "Only a few weeks. Most of the year would stay empty."
+        ],
+        "rules": [
+          "Pass one entry for each day that has something, with a date like \"2026-12-24\" in the time zone of the person it is about.",
+          "Leave data undefined while it loads. An empty list means that nothing happened.",
+          "Set unit to what is counted, as one and as several: unit={[\"run\", \"runs\"]}.",
+          "Do not make data again on every render. Load it once, or keep it in useMemo.",
+          "To compare two people, give both graphs the same max.",
+          "In another language, set locale and labels together."
+        ],
+        "accessibility": [
+          "It is one stop for the Tab key. The arrow keys go from day to day, and screen readers say the date and the count.",
+          "The size of a mark says how much, so nobody has to tell shades of a color apart."
+        ]
+      }
+    },
+    {
+      "name": "pie-chart",
+      "type": "registry:ui",
+      "title": "Pie chart",
+      "description": "How a whole splits into parts, with all the numbers right next to it.",
+      "categories": ["charts"],
+      "dependencies": ["cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/pie-chart.tsx", "type": "registry:ui" },
+        { "path": "src/ui/chart-parts.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Two to six parts that make up a whole, such as visitors by source or costs by kind."],
+        "whenNotToUse": [
+          "Parts of almost the same size, when it matters which one is bigger. Use table.",
+          "How much of one thing is done or used up. Use progress.",
+          "Answers where people could pick more than one. They do not add up to a whole."
+        ],
+        "rules": [
+          "Say in label what all the parts are together, such as \"visitors this month\". It comes right after the total.",
+          "Put the biggest part first, unless the parts have an order of their own.",
+          "When the numbers can change, keep the parts in the same order, or set color on every slice. Then a part keeps its color.",
+          "Only use colors that black text is easy to read on. The shares are printed on them.",
+          "With more than six parts, the smallest ones become one gray slice. If one of those matters, add up the others yourself.",
+          "Leave data undefined while it loads. An empty list means that there is nothing."
+        ],
+        "accessibility": [
+          "The list next to the pie has every name, number and share. Nobody needs a mouse or the colors to read it.",
+          "Slices that touch get colors that color-blind people can tell apart too."
+        ]
+      }
+    },
+    {
+      "name": "login-form",
+      "type": "registry:block",
+      "title": "Login form",
+      "description": "Signs people in with their email and password, or with Google or Apple.",
+      "categories": ["blocks"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/blocks/login-form.tsx", "type": "registry:component" },
+        { "path": "src/blocks/auth-card.tsx", "type": "registry:component" },
+        { "path": "src/blocks/email-input.tsx", "type": "registry:component" },
+        { "path": "src/ui/button.tsx", "type": "registry:ui" },
+        { "path": "src/ui/input.tsx", "type": "registry:ui" },
+        { "path": "src/ui/password-input.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "The page where people sign in to an app."
+        ],
+        "whenNotToUse": [
+          "Creating an account. Use signup-form."
+        ],
+        "rules": [
+          "It only shows the form. Send the values to your own server in onSubmit, and check them there.",
+          "In onSubmit, return what is wrong by field, like { password: \"…\" }. Return nothing when it worked, and throw when the server did not answer.",
+          "Never say whether the email or the password was the wrong one. That tells strangers who has an account.",
+          "onProvider sends people to Google or Apple. To drop one of the two, remove it from providers in auth-card.tsx.",
+          "Pass lastUsed when you know how this person signed in last time, so nobody makes a second account by mistake."
+        ],
+        "accessibility": [
+          "Password managers can fill it in.",
+          "Errors are linked to their field, and a failed request is read out right away."
+        ]
+      }
+    },
+    {
+      "name": "signup-form",
+      "type": "registry:block",
+      "title": "Sign-up form",
+      "description": "Creates an account. It catches typos in the email and counts the password's characters.",
+      "categories": ["blocks"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/blocks/signup-form.tsx", "type": "registry:component" },
+        { "path": "src/blocks/auth-card.tsx", "type": "registry:component" },
+        { "path": "src/blocks/email-input.tsx", "type": "registry:component" },
+        { "path": "src/ui/button.tsx", "type": "registry:ui" },
+        { "path": "src/ui/input.tsx", "type": "registry:ui" },
+        { "path": "src/ui/password-input.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "The page where people create an account."
+        ],
+        "whenNotToUse": [
+          "Signing in to an account that exists. Use login-form."
+        ],
+        "rules": [
+          "It only shows the form. Send the values to your own server in onSubmit, and check them there again, the length of the password too.",
+          "In onSubmit, return what is wrong by field, like { email: \"…\" }. Return nothing when it worked, and throw when the server did not answer.",
+          "Set the shortest password you accept in minLength, at the top of signup-form.tsx.",
+          "onProvider sends people to Google or Apple. To drop one of the two, remove it from providers in auth-card.tsx.",
+          "termsHref and privacyHref have to lead to real pages."
+        ],
+        "accessibility": [
+          "Password managers can suggest a new password and save it.",
+          "Errors are linked to their field, and the meter for the password says its state in words."
+        ]
+      }
+    }
+  ]
+}

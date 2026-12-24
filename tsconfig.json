@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "types": ["vite/client", "node"],
+    "resolveJsonModule": true,
+    "paths": {
+      "@/components/ui/*": ["./src/ui/*"],
+      "@/components/*": ["./src/blocks/*"],
+      "@/examples/*": ["./src/examples/*"]
+    }
+  },
+  "include": ["src", "preview-app"]
+}

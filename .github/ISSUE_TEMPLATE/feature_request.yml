@@ -1,0 +1,22 @@
+name: Idea
+description: A new component, or something that's missing from one
+title: "[idea]: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the idea. Please look through the open issues first, in case it's there already.
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to build?
+      description: Tell us about your page and the people who use it. That helps us more than a finished solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: How you picture it. Links to places that do it well are welcome.
+    validations:
+      required: false
