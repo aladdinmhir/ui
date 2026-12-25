@@ -54,10 +54,12 @@ A block goes into `src/blocks/<name>.tsx`, with its example in `src/blocks/examp
 | --- | --- |
 | `<select>` | `Select`, or `SearchSelect` for long lists |
 | Checkbox and radio inputs | `Checkbox`, `Switch` and `RadioGroup` |
-| Date inputs | `DatePicker` and `DateRangePicker` |
+| Date and time inputs | `DatePicker`, `DateRangePicker` and `TimePicker` |
+| Color and search inputs | `ColorPicker` and `SearchInput` |
 | Number and range inputs | `NumberInput` and `Slider` |
 | File inputs | `FileUpload` |
-| `<progress>` | `Progress` |
+| `<datalist>` | `Autocomplete` |
+| `<progress>` and `<meter>` | `Progress` or `ProgressRing`, and `Meter` |
 | `<details>` | `Accordion` |
 | `<dialog>` and `alert()` | `Dialog`, `Drawer`, `Alert` and `toast()` |
 | `title` for a hint | `Tooltip` |

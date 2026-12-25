@@ -97,7 +97,7 @@
       ],
       "meta": {
         "platforms": ["web"],
-        "whenToUse": ["Short free text: a name, an email address, a search."],
+        "whenToUse": ["Short free text: a name, an email address, a title."],
         "whenNotToUse": [
           "Picking from a known list of options. Use select.",
           "Text longer than one line. Use textarea.",
@@ -132,7 +132,7 @@
         "whenNotToUse": [
           "Moving between pages with their own address. Use links in a nav.",
           "Choosing a value in a form. Use select.",
-          "Steps that must be done in order."
+          "Steps that must be done in order. Use stepper."
         ],
         "rules": [
           "Every TabsTrigger value needs a TabsContent with the same value.",
@@ -329,7 +329,8 @@
           "An exact amount, such as a price or a weight."
         ],
         "whenNotToUse": [
-          "Numbers that are not amounts, such as phone numbers and postcodes. Use input.",
+          "A phone number. Use phone-input.",
+          "Other numbers that are not amounts, such as postcodes. Use input.",
           "A number where being close is enough. Use slider."
         ],
         "rules": [
@@ -434,7 +435,7 @@
       "meta": {
         "platforms": ["web"],
         "whenToUse": ["More than about fifteen options: countries, cities, time zones, people."],
-        "whenNotToUse": ["Short lists. Use select.", "Running actions. Use command-menu."],
+        "whenNotToUse": ["Short lists. Use select.", "Picking more than one. Use multi-select.", "Running actions. Use command-menu."],
         "rules": [
           "Pass the choices in options as { value, label }. label has to be a string, because that is what people search.",
           "Put other words that people may type in keywords, such as \"Munich\" for München.",
@@ -520,7 +521,10 @@
           "A day that people look up in a calendar: a booking, a deadline, a delivery.",
           "A first and a last day, with DateRangePicker."
         ],
-        "whenNotToUse": ["A time of day, or rough choices such as today, this week and last month. Use select."],
+        "whenNotToUse": [
+          "A time of day. Use time-picker.",
+          "Rough choices, such as today, this week and last month. Use select."
+        ],
         "rules": [
           "Values are Date objects at midnight where the person is. Do not call toISOString on them, which can end up on another day. A form sends them as 2026-12-24.",
           "Set min and max when only some days make sense, and isDayOff for days nobody can pick: isDayOff={(day) => day.getDay() === 0}.",
@@ -614,7 +618,7 @@
         "platforms": ["web"],
         "whenToUse": ["Pages that are three or more levels deep, such as the settings of a project in a team."],
         "whenNotToUse": [
-          "The steps of a form. They say where a page is, not how far someone got.",
+          "The steps of a form. They say where a page is, not how far someone got. Use stepper.",
           "Switching between views of one thing. Use tabs."
         ],
         "rules": [
@@ -669,7 +673,7 @@
         "whenNotToUse": [
           "Picking a value in a form. Use select.",
           "The main action of a page. Use button.",
-          "The main links of a website. Write them out in a nav."
+          "The main links of a website. Use navigation-menu."
         ],
         "rules": [
           "Use render to turn a Button into the trigger: <MenuTrigger render={<Button />}>Actions</MenuTrigger>. Never put a Button inside MenuTrigger.",
@@ -731,7 +735,7 @@
         "whenToUse": [
           "Long lists where people look for something or come back to a place, such as orders or search results."
         ],
-        "whenNotToUse": ["Lists that fit on one page.", "Steps that have to be done in order."],
+        "whenNotToUse": ["Lists that fit on one page.", "Steps that have to be done in order. Use stepper."],
         "rules": [
           "The first page is 1. Keep page in state with onPageChange, or in the address with hrefFor.",
           "On pages that search engines should find, pass hrefFor, so every page is a real link: hrefFor={(page) => `?page=${page}`}.",
@@ -759,11 +763,11 @@
         "platforms": ["web"],
         "whenToUse": [
           "Something that takes longer than a few seconds, such as an upload or an import.",
-          "How much of something is done or used up, such as storage."
+          "How much of something is done, such as a profile that people fill in."
         ],
         "whenNotToUse": [
           "A short wait after a press. Use button with loading.",
-          "A page that is still loading. Show gray shapes where the content will be."
+          "A page that is still loading. Use skeleton."
         ],
         "rules": [
           "value goes from 0 to 100, or to max. Pass null while nobody can tell how far it is.",
@@ -1002,7 +1006,7 @@
         "whenToUse": ["Two to six parts that make up a whole, such as visitors by source or costs by kind."],
         "whenNotToUse": [
           "Parts of almost the same size, when it matters which one is bigger. Use table.",
-          "How much of one thing is done or used up. Use progress.",
+          "How much of a limit is used up. Use meter.",
           "Answers where people could pick more than one. They do not add up to a whole."
         ],
         "rules": [
@@ -1017,6 +1021,967 @@
           "The list next to the pie has every name, number and share. Nobody needs a mouse or the colors to read it.",
           "Slices that touch get colors that color-blind people can tell apart too."
         ]
+      }
+    },
+    {
+      "name": "multi-select",
+      "type": "registry:ui",
+      "title": "Multi-select",
+      "description": "Picks several options from a list. People type to find them, and see what they have.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/multi-select.tsx", "type": "registry:ui" },
+        { "path": "src/ui/chips.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" },
+        { "path": "src/ui/scroll.tsx", "type": "registry:ui" },
+        { "path": "src/ui/search.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Picking several of many known options, such as people, countries or skills."],
+        "whenNotToUse": [
+          "Picking only one. Use select.",
+          "A few options with room to show them all. Use checkbox.",
+          "Words that people make up themselves. Use tag-input."
+        ],
+        "rules": [
+          "Pass the choices in options as { value, label }. label has to be a string, because that is what people search.",
+          "The value is a list of strings. onValueChange receives everything that is picked, not an event.",
+          "Put other words that people may type in keywords, such as \"Munich\" for München.",
+          "At most 100 options show at a time, or your limit. The search finds the rest.",
+          "With name, a form sends one entry for each picked option. Read them with formData.getAll(name)."
+        ],
+        "accessibility": [
+          "People can type while the arrow keys move through the options. The list stays open until they are done.",
+          "Every picked option has a button to remove it, with its name in it. Backspace removes the last one.",
+          "The label, description and error are linked to the control."
+        ]
+      }
+    },
+    {
+      "name": "phone-input",
+      "type": "registry:ui",
+      "title": "Phone input",
+      "description": "Takes a phone number the way people write it. Paste one that starts with +44, and the country follows.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/phone-input.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" },
+        { "path": "src/ui/scroll.tsx", "type": "registry:ui" },
+        { "path": "src/ui/search.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["A phone number that also has to work from other countries, for calls or text messages."],
+        "whenNotToUse": [
+          "The code from a text message. Use code-input.",
+          "Other numbers that are not amounts, such as postcodes. Use input."
+        ],
+        "rules": [
+          "The value is the whole number without spaces, such as \"+491701234567\". Save it like that, and pass the same back.",
+          "Set defaultCountry to where most people are, such as \"DE\". It does not guess.",
+          "Pass countries when only some of them work for you: countries={[\"DE\", \"AT\", \"CH\"]}.",
+          "It does not know whether a number exists. When that matters, send a code to it.",
+          "In another language, set locale, countryLabel, searchLabel, emptyText and placeholder together."
+        ],
+        "accessibility": [
+          "The country and the number have names of their own. After picking a country, the focus goes on to the number.",
+          "The label, description and error are linked to the number."
+        ]
+      }
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time picker",
+      "description": "A time of day. People type 930 or 2 pm, or pick one from the list.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/time-picker.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" },
+        { "path": "src/ui/scroll.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["A time of day, such as when a meeting starts or when someone picks up an order."],
+        "whenNotToUse": [
+          "A day. Use date-picker.",
+          "How long something takes. Use number-input.",
+          "Three or four fixed times. Use radio-group."
+        ],
+        "rules": [
+          "The value is always written like \"09:30\", with 24 hours, or null when there is none. locale only changes what people see.",
+          "step says how many minutes are between two times in the list. People can type the ones in between.",
+          "Set min and max when only some times make sense: min=\"08:00\" max=\"18:00\".",
+          "It knows nothing about days or time zones. For a day and a time, put it next to a DatePicker.",
+          "In another language, set locale, placeholder and labels together."
+        ],
+        "accessibility": [
+          "The arrow keys move through the list, and Enter picks a time. Typing one works just as well.",
+          "The label, description and error are linked to the box."
+        ]
+      }
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color picker",
+      "description": "Picks a color by eye, by its code, or from a few that you suggest.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/color-picker.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["A color that people choose freely, such as for a label or their brand."],
+        "whenNotToUse": ["A few fixed colors and no others. Use radio-group."],
+        "rules": [
+          "The value is always written like \"#1f5eff\". An empty string means that there is no color.",
+          "Put colors that fit your app in presets as { label, value }. Give each one a real name, because screen readers say it.",
+          "onValueChange runs all the time while people drag. Wait for a pause before you save.",
+          "It knows nothing about transparency.",
+          "When text goes on the color, check that people can still read it."
+        ],
+        "accessibility": [
+          "Nobody has to drag. The arrow keys move through the shades and the colors, and people can type the code.",
+          "The label, description and error are linked to the box."
+        ]
+      }
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag input",
+      "description": "A box for short words of your own. Enter or a comma adds one, and so does a pasted list.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/tag-input.tsx", "type": "registry:ui" },
+        { "path": "src/ui/chips.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" },
+        { "path": "src/ui/scroll.tsx", "type": "registry:ui" },
+        { "path": "src/ui/search.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "A few short words that people make up themselves, such as tags, or the email addresses of guests."
+        ],
+        "whenNotToUse": ["Picking from a fixed list. Use multi-select.", "One piece of text. Use input."],
+        "rules": [
+          "The value is a list of strings, and none of them is in it twice. onValueChange receives the whole list.",
+          "Pass suggestions with the tags you have already, so that people do not spell the same thing in two ways.",
+          "Check each tag in validate, and return what is wrong with it: validate={(tag) => (tag.includes(\"@\") ? undefined : `${tag} is not an email address.`)}.",
+          "Say in description what adds a tag: \"Press Enter after each one.\"",
+          "With name, a form sends one entry for each tag. Read them with formData.getAll(name)."
+        ],
+        "accessibility": [
+          "Every tag has a button to remove it, with the tag in its name. Backspace in the empty box removes the last one.",
+          "What people typed is not lost when they go on to the next field. It becomes a tag.",
+          "The label, description and error are linked to the box."
+        ]
+      }
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "A text box that suggests how the text could go on. People can still write what they want.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/autocomplete.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" },
+        { "path": "src/ui/scroll.tsx", "type": "registry:ui" },
+        { "path": "src/ui/search.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Free text where many people write the same, such as a city, a school or a job title."],
+        "whenNotToUse": [
+          "Only the options in the list count. Use search-select.",
+          "A search with its results on the page. Use search-input.",
+          "A name or an email address, which browsers fill in by themselves. Use input."
+        ],
+        "rules": [
+          "The value is the text, and it can be anything. Never treat it like a picked option.",
+          "Pass suggestions as strings, or as { label, keywords, hint }. Every label has to be different.",
+          "When your server looks for them, set filter={false}, ask it in onValueChange after a short pause, and set loading meanwhile.",
+          "Eight suggestions show at a time, or your limit. Reading more than that takes longer than writing on.",
+          "A text that is not in the list is fine. Return a message in validate only when it really does not work."
+        ],
+        "accessibility": [
+          "People can type while the arrow keys move through the suggestions, and Enter takes one.",
+          "Escape closes the list and keeps the text.",
+          "The label, description and error are linked to the box."
+        ]
+      }
+    },
+    {
+      "name": "search-input",
+      "type": "registry:ui",
+      "title": "Search input",
+      "description": "A box to search in, with a cross to start over. One key can bring people there.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/search-input.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" },
+        { "path": "src/ui/keys.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Searching or filtering what is on the page, such as a list, a table or a shop."],
+        "whenNotToUse": [
+          "Jumping to any page or action of an app. Use command-menu.",
+          "Picking one option in a form. Use search-select.",
+          "Any other text. Use input."
+        ],
+        "rules": [
+          "Filter a list that is already there in onValueChange, which runs with every letter.",
+          "Ask your server in onSearch, which runs when people pause or press Enter. Set loading until the results are there.",
+          "Pass hotkey=\"/\" for the most important search of a page, and only for that one.",
+          "Say in placeholder and in aria-label what people search: \"Search the recipes\".",
+          "Show the results right below it, and say so when there are none."
+        ],
+        "accessibility": [
+          "The first Escape empties it. Only the next one closes a window around it.",
+          "Screen readers know that it is a search, and which key leads to it."
+        ]
+      }
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline edit",
+      "description": "Text that people press to change it. Enter saves it, and Escape brings the old one back.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/inline-edit.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Renaming one thing right where it is, such as the title of a project."],
+        "whenNotToUse": [
+          "Several fields that are saved together. Use input.",
+          "Text of more than one line. Use textarea."
+        ],
+        "rules": [
+          "Save in onSave, and pass the new text back as value.",
+          "onSave can take its time. When saving fails, throw an error with a message for people, and it shows up under the text.",
+          "Return what is wrong in validate, such as that a name is missing.",
+          "Leaving the text saves it too. Do not use it for something that people have to confirm.",
+          "Give it the size and weight of the text around it with className. If the text is a heading, put it inside the heading."
+        ],
+        "accessibility": [
+          "Until people press it, it is a button with the label and the text as its name. So the keyboard gets there too.",
+          "After Enter or Escape, the focus goes back to the text.",
+          "Fingers always see the pen. For a mouse, it shows up over the text."
+        ]
+      }
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle group",
+      "description": "A few choices side by side, with words or icons. One is picked, or as many as people like.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/toggle-group.tsx", "type": "registry:ui" },
+        { "path": "src/ui/tooltip.tsx", "type": "registry:ui" },
+        { "path": "src/ui/keys.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "Changing how something is shown, such as by day, week or month.",
+          "Tools that go together, such as bold and italic, with multiple."
+        ],
+        "whenNotToUse": [
+          "Views that each have their own content. Use tabs.",
+          "A question in a form. Use radio-group.",
+          "Turning one thing on or off. Use switch."
+        ],
+        "rules": [
+          "Pass the choices in options as { value, label }. With icon, the label becomes the hint and the name for screen readers.",
+          "Set defaultValue or value. Without multiple, one choice is always picked.",
+          "Keep it to two to five choices of one word each, and do not mix words and icons.",
+          "With multiple, the value is a list, and it can be empty."
+        ],
+        "accessibility": [
+          "It is one stop for the Tab key. The arrow keys move between the choices, and Enter or Space picks one.",
+          "Screen readers say which ones are picked."
+        ]
+      }
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Lets people give stars, and shows what others gave.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/rating.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "Asking how much someone liked something, such as a stay or a recipe.",
+          "The average of what many people said, with Stars."
+        ],
+        "whenNotToUse": [
+          "Choices that are not better or worse than each other. Use radio-group.",
+          "A number between two ends, such as a volume. Use slider."
+        ],
+        "rules": [
+          "Say what each star means with words: words={[\"Bad\", \"Not great\", \"Okay\", \"Good\", \"Wonderful\"]}.",
+          "Start without any stars. People often leave what is already picked.",
+          "The value is a whole number, or null while nobody picked one.",
+          "Stars takes an average and fills its last star only partly: <Stars value={4.3} votes={128} />. Always say how many people voted.",
+          "In another language, set starLabel and words, and locale and label for Stars."
+        ],
+        "accessibility": [
+          "The arrow keys move between the stars, and screen readers say how many it would be and what that means.",
+          "Stars is read as one sentence, such as \"4.3 out of 5 stars, from 128 people\".",
+          "The label, description and error are linked to the stars."
+        ]
+      }
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:ui",
+      "title": "Hold button",
+      "description": "For something that nobody can undo. Nothing happens until it was held for a moment.",
+      "categories": ["actions"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/hold-button.tsx", "type": "registry:ui" },
+        { "path": "src/ui/button.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "An action that nobody can undo and that is easy to press by accident, such as deleting a project."
+        ],
+        "whenNotToUse": [
+          "Something that people can undo. Use button, and offer to undo it in a toast.",
+          "Something that needs a few words first. Use dialog.",
+          "Anything people do many times a day."
+        ],
+        "rules": [
+          "Say on it that people have to hold it: \"Hold to delete\".",
+          "Say next to it what will be gone, because it does not ask again.",
+          "Do the work in onConfirm, which runs once it was held long enough. There is no onClick.",
+          "Keep seconds between 1 and 2. A longer wait only feels broken.",
+          "Use it once per view."
+        ],
+        "accessibility": [
+          "Holding Enter or Space works like holding the mouse.",
+          "Screen readers and voice control cannot hold a button. For them, the first press asks and the second one counts."
+        ]
+      }
+    },
+    {
+      "name": "sortable-list",
+      "type": "registry:ui",
+      "title": "Sortable list",
+      "description": "A list that people put in their own order, with the mouse, a finger or the keyboard.",
+      "categories": ["actions"],
+      "dependencies": ["cn@^0.5.2"],
+      "files": [{ "path": "src/ui/sortable-list.tsx", "type": "registry:ui" }],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["A short list where the order means something, such as tasks, stops or the questions of a form."],
+        "whenNotToUse": [
+          "Sorting by a name, a date or a price. Use table.",
+          "More than about thirty rows. Dragging across several screens is hard work."
+        ],
+        "rules": [
+          "Keep the items in your own state, and pass what onReorder gives you back as items.",
+          "itemKey has to be different for every item and stay with it, such as an id. Never use the place in the list.",
+          "itemLabel is the name that screen readers say. renderItem is what a row shows.",
+          "Save the new order in onReorder. When that fails, pass the old one back and say so."
+        ],
+        "accessibility": [
+          "Space picks a row up, the arrow keys move it, and Space drops it. Escape puts it back.",
+          "Screen readers hear every step, such as \"Buy flowers is now number 1 of 4.\""
+        ]
+      }
+    },
+    {
+      "name": "action-bar",
+      "type": "registry:ui",
+      "title": "Action bar",
+      "description": "Shows up when people pick something from a list, with what they can do with it.",
+      "categories": ["actions"],
+      "dependencies": ["cn@^0.5.2"],
+      "files": [{ "path": "src/ui/action-bar.tsx", "type": "registry:ui" }],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Doing the same to several rows at once, such as moving, sharing or deleting them."],
+        "whenNotToUse": ["Actions for a single row. Use menu.", "Something that people have to answer. Use dialog."],
+        "rules": [
+          "Put it right under the list, in the same box. Then it stays in view while people scroll through the list.",
+          "Pass how many are picked in count. The bar shows up with the first one, and leaves with the last.",
+          "Unpick everything in onClear.",
+          "Put two to four small buttons inside: <Button variant=\"ghost\" size=\"sm\">Move</Button>. The one that deletes comes last.",
+          "With Table, keep selected in your state, and pass selected.length as count."
+        ],
+        "accessibility": [
+          "Screen readers hear how many are picked, each time that changes.",
+          "Escape in the bar unpicks everything, and the focus goes back to where it was."
+        ]
+      }
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "Copies a text with one press, and says so. CopyField shows the text next to it.",
+      "categories": ["actions"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/copy-button.tsx", "type": "registry:ui" },
+        { "path": "src/ui/button.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Something that people need in another place, such as a link, a code or a key."],
+        "whenNotToUse": ["Text that people can change. Use input.", "Several ways to share something. Use menu."],
+        "rules": [
+          "Without children it is only an icon. Then say in label what it copies: label=\"Copy the link\".",
+          "Use CopyField when people should see what they get: <CopyField label=\"Invite link\" value={link} />.",
+          "Do not show a toast as well. The button says that it worked, or that it did not.",
+          "In another language, set copiedLabel and failedLabel, and label or copyLabel."
+        ],
+        "accessibility": [
+          "Screen readers hear that it worked, or that it did not.",
+          "Stepping into a CopyField selects all of the text, for people who copy with the keyboard."
+        ]
+      }
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button group",
+      "description": "Buttons that belong together, in one shape. SplitButton has more choices behind its arrow.",
+      "categories": ["actions"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/button-group.tsx", "type": "registry:ui" },
+        { "path": "src/ui/button.tsx", "type": "registry:ui" },
+        { "path": "src/ui/menu.tsx", "type": "registry:ui" },
+        { "path": "src/ui/keys.tsx", "type": "registry:ui" },
+        { "path": "src/ui/scroll.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "Two to four actions on the same thing, such as copy, print and share.",
+          "One action that most people want, and a few others behind it, with SplitButton."
+        ],
+        "whenNotToUse": ["Picking one of a few choices. Use toggle-group.", "More than about four actions. Use menu."],
+        "rules": [
+          "Pass buttons with variant=\"outline\", so that there is a line between them.",
+          "Say in aria-label what the buttons are about: \"Invoice\" or \"Zoom\".",
+          "Pass the other choices of a SplitButton in menu: <SplitButton menu={<MenuItem>Save as a draft</MenuItem>}>Send now</SplitButton>.",
+          "The large part of a SplitButton always does the same. Never let it turn into the last choice."
+        ],
+        "accessibility": [
+          "Screen readers hear that the buttons belong together, and what they are about.",
+          "Every button is its own stop for the Tab key."
+        ]
+      }
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context menu",
+      "description": "A menu for the right mouse button, or for a finger that stays.",
+      "categories": ["actions", "overlays"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/context-menu.tsx", "type": "registry:ui" },
+        { "path": "src/ui/menu.tsx", "type": "registry:ui" },
+        { "path": "src/ui/scroll.tsx", "type": "registry:ui" },
+        { "path": "src/ui/keys.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["A quicker way for things that people handle a lot, such as files, rows or pictures."],
+        "whenNotToUse": [
+          "The only way to do something. Nobody can see that it is there. Use menu.",
+          "Text and links. The menu of the browser is more useful there."
+        ],
+        "rules": [
+          "Everything in it also needs a button in view, such as a Menu behind three dots.",
+          "It takes the same items as Menu. Import MenuItem, MenuSeparator and the others from \"@/components/ui/menu\".",
+          "Use render to turn an element of yours into the trigger: <ContextMenuTrigger render={<li />}>. Then there is no box around it.",
+          "Put a destructive item last, after a MenuSeparator."
+        ],
+        "accessibility": [
+          "The arrow keys move through it, typing jumps to a match, and Escape closes it.",
+          "Phones have no right mouse button. There it opens when a finger stays for a moment."
+        ]
+      }
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation menu",
+      "description": "The links at the top of a website. Groups of them open in a box that glides from one to the next.",
+      "categories": ["navigation"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/navigation-menu.tsx", "type": "registry:ui" },
+        { "path": "src/ui/scroll.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["The main links of a website, when some of them stand for a few pages each."],
+        "whenNotToUse": [
+          "The links of an app that people work in all day. Use sidebar.",
+          "Actions, such as renaming or deleting. Use menu.",
+          "Switching between views in the same place. Use tabs."
+        ],
+        "rules": [
+          "Pass items as { label, href } for a link, or as { label, links } for a group.",
+          "Keep it to about five items, with at most eight links in a group.",
+          "Say in description what people find on the page, in one short sentence.",
+          "Set current on the link of the page people are on.",
+          "With a router, pass its link in render as well: { label: \"Prices\", href: \"/prices\", render: <Link to=\"/prices\" /> }.",
+          "It has no small version. On phones, put the same links in a Drawer."
+        ],
+        "accessibility": [
+          "It is a list of links with a name, and screen readers hear which page is the current one.",
+          "A group opens with the mouse, with a press, or with Enter. Escape closes it."
+        ]
+      }
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "The links at the side of an app. It folds down to its icons.",
+      "categories": ["navigation"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/sidebar.tsx", "type": "registry:ui" },
+        { "path": "src/ui/scroll.tsx", "type": "registry:ui" },
+        { "path": "src/ui/tooltip.tsx", "type": "registry:ui" },
+        { "path": "src/ui/keys.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["An app with about four to fifteen pages that people move between all day."],
+        "whenNotToUse": [
+          "The links of a website. Use navigation-menu.",
+          "A few views of one page. Use tabs.",
+          "Things inside of things, such as folders and files. Use tree."
+        ],
+        "rules": [
+          "Put SidebarLinks inside SidebarGroups. Every link needs an icon, because that is all that shows once it is folded.",
+          "Set current on the link of the page people are on.",
+          "With a router, pass its link in render: <SidebarLink icon={<InboxIcon />} render={<Link to=\"/inbox\" />}>Inbox</SidebarLink>.",
+          "Give the box around it the height of the window: <div className=\"flex h-dvh\">. When there are many links, only they scroll.",
+          "Save what onCollapsedChange gives you, and pass it back as defaultCollapsed.",
+          "On phones, put the same groups in a Drawer."
+        ],
+        "accessibility": [
+          "It is a list of links with a name, and screen readers hear which page is the current one.",
+          "Once it is folded, a hint says the name of an icon, for the mouse and for the keyboard."
+        ]
+      }
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Shows where people are in something with a few steps, and lets them go back.",
+      "categories": ["navigation"],
+      "dependencies": ["cn@^0.5.2"],
+      "files": [{ "path": "src/ui/stepper.tsx", "type": "registry:ui" }],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Three to six steps in a fixed order, such as a checkout or a setup."],
+        "whenNotToUse": [
+          "Views that people open in any order. Use tabs.",
+          "How far one long task is. Use progress.",
+          "What already happened. Use timeline."
+        ],
+        "rules": [
+          "Pass steps as { label, description }, and the one people are on as step. The first one is 1, and one more than there are means that all are done.",
+          "Keep every label to one or two words.",
+          "Pass onStepChange to let people go back to a step they did. Nobody can skip ahead.",
+          "It only shows where people are. Put the content of the step and its buttons below it.",
+          "Use orientation=\"vertical\" when the steps need a description."
+        ],
+        "accessibility": [
+          "It is a list with a name. Screen readers hear which step is the current one, and which ones are done.",
+          "Where there is little room, only the current step keeps its name in view. Screen readers still get all of them."
+        ]
+      }
+    },
+    {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree",
+      "description": "Folders, and what is inside of them. The arrow keys work, and so does typing a name.",
+      "categories": ["navigation"],
+      "dependencies": ["cn@^0.5.2"],
+      "files": [{ "path": "src/ui/tree.tsx", "type": "registry:ui" }],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Things inside of things that people open and close, such as files, pages or categories."],
+        "whenNotToUse": [
+          "The main links of an app. Use sidebar.",
+          "Headings that open a text. Use accordion.",
+          "Things with several facts each, such as a size and a date. Use table."
+        ],
+        "rules": [
+          "Pass items as { id, label, children }. Every id has to be different in the whole tree.",
+          "Give an empty folder children={[]}, so it can still be opened and says that it is empty. Leave children out for everything that is no folder.",
+          "Open the folders around what people are on with defaultExpanded, and pick it with defaultSelected.",
+          "Pressing a folder picks it and opens it, so onSelectedChange runs for folders too.",
+          "hint is something short at the end, such as how many there are."
+        ],
+        "accessibility": [
+          "It is one stop for the Tab key. The arrow keys move through it, and open and close folders.",
+          "Screen readers hear how deep something is, and whether a folder is open."
+        ]
+      }
+    },
+    {
+      "name": "qr-code",
+      "type": "registry:ui",
+      "title": "QR code",
+      "description": "A code that phones can scan, even with your logo in the middle.",
+      "categories": ["content"],
+      "dependencies": ["cn@^0.5.2"],
+      "files": [{ "path": "src/ui/qr-code.tsx", "type": "registry:ui" }],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Bringing people from a screen, a poster or a ticket to a page on their phone."],
+        "whenNotToUse": [
+          "People who are on their phone already. Nobody can scan their own screen, so give them a link."
+        ],
+        "rules": [
+          "Say in label where it leads: \"QR code for the menu\".",
+          "Write the link next to it as well, for everyone who cannot scan it.",
+          "Keep value short. The longer it is, the smaller the squares get.",
+          "Leave color dark. Many cameras cannot read a light code.",
+          "Show it at 160 pixels or more, and print it at 2 centimeters or more.",
+          "Pass a logo as an <svg> with its own colors in children. The code then repairs as much of itself as it can.",
+          "To let people save it, pass a ref and call saveQRCode(ref.current, \"menu.png\")."
+        ],
+        "accessibility": [
+          "Screen readers say the label, like for any other picture.",
+          "It stays dark on white in dark mode, because many cameras cannot read it the other way around."
+        ]
+      }
+    },
+    {
+      "name": "image-compare",
+      "type": "registry:ui",
+      "title": "Image compare",
+      "description": "Two pictures in the same place, with a line between them that people move.",
+      "categories": ["content"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [{ "path": "src/ui/image-compare.tsx", "type": "registry:ui" }],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "Showing what changed, such as a photo before and after editing, or a room before and after the work."
+        ],
+        "whenNotToUse": ["Different pictures, or more than two. Use carousel."],
+        "rules": [
+          "Both pictures need the same size and have to show the same part of the scene.",
+          "Give each <img> an alt that says what it shows. label names the line between them.",
+          "Set the shape of the box with className: className=\"aspect-square\". Without that, it is three to two.",
+          "Keep beforeLabel and afterLabel to one or two words."
+        ],
+        "accessibility": [
+          "The arrow keys move the line too, and screen readers say how much of the first picture shows.",
+          "On phones, a finger that goes up or down still scrolls the page."
+        ]
+      }
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "A row that people swipe through. The arrows go on by as many slides as fit.",
+      "categories": ["content"],
+      "dependencies": ["cn@^0.5.2"],
+      "files": [{ "path": "src/ui/carousel.tsx", "type": "registry:ui" }],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "A few things of the same kind that nobody has to see all of, such as photos or similar products."
+        ],
+        "whenNotToUse": [
+          "Things that people compare or look for. Show all of them in a grid.",
+          "Something important. Most people never see the second slide.",
+          "Two versions of one picture. Use image-compare."
+        ],
+        "rules": [
+          "Every child is one slide. Give all of them the same height.",
+          "Set how wide a slide is with slideClassName: slideClassName=\"w-72\". A part of the next one should show, so people see that there is more.",
+          "It never moves by itself. Do not add that.",
+          "In another language, set previousLabel and nextLabel."
+        ],
+        "accessibility": [
+          "With the focus on the row, the arrow keys scroll it. Both arrows are buttons with a name.",
+          "It is a list with a name, so screen readers say how many slides there are."
+        ]
+      }
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A box for one thing. The whole card can be a link, and buttons on it still work.",
+      "categories": ["content"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [{ "path": "src/ui/card.tsx", "type": "registry:ui" }],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "A few things of the same kind, each with a picture or a few facts, such as projects or products."
+        ],
+        "whenNotToUse": [
+          "Many things with the same facts. Use table.",
+          "Picking one of a few options. Use radio-group.",
+          "Every part of a page. A heading and some space do the same without a box."
+        ],
+        "rules": [
+          "Pass title, description, media, action and footer. children is for anything else.",
+          "With href, the whole card leads there, and buttons inside still work. Never put a card inside a link.",
+          "With a router, pass its link in render instead: render={<Link to=\"/projects/7\" />}.",
+          "Set titleAs so that the title fits the headings around it. Without that, it is an h3.",
+          "Put several cards in a CSS grid. In one row they are equally tall, and their footers line up."
+        ],
+        "accessibility": [
+          "Only the title is a link for screen readers, so they do not read the whole card as one long name.",
+          "The ring of the keyboard focus goes around the whole card."
+        ]
+      }
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "What happened, what is going on, and what is still to come.",
+      "categories": ["content"],
+      "dependencies": ["cn@^0.5.2"],
+      "files": [{ "path": "src/ui/timeline.tsx", "type": "registry:ui" }],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "Things that happen one after the other, such as where a parcel is, or what changed in a project."
+        ],
+        "whenNotToUse": [
+          "Steps that people go through themselves. Use stepper.",
+          "A number that goes up and down. Use stat.",
+          "Many entries with several facts each. Use table."
+        ],
+        "rules": [
+          "Put TimelineItems inside, in the order that people should read them.",
+          "Write time the way people say it, such as \"Yesterday, 14:20\", and pass the same in dateTime for computers: dateTime=\"2026-12-24T14:20\".",
+          "Set state=\"current\" on what is going on, and state=\"upcoming\" on what is still to come.",
+          "Keep title to a few words. children says more.",
+          "Give all of them an icon, or none."
+        ],
+        "accessibility": [
+          "It is a list, so screen readers say how many items there are, and which one is going on right now."
+        ]
+      }
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Two parts with a line between them that people drag. A double click brings it back.",
+      "categories": ["content"],
+      "dependencies": ["cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/resizable.tsx", "type": "registry:ui" },
+        { "path": "src/ui/scroll.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "Two parts of an app where people want more room for one or the other, such as a list and its details."
+        ],
+        "whenNotToUse": [
+          "Folding the links of an app away. Use sidebar.",
+          "Two versions of one picture. Use image-compare.",
+          "Phones. Put the two parts below each other there."
+        ],
+        "rules": [
+          "Pass exactly two children, and give it a height: className=\"h-96\".",
+          "Sizes are in percent of the room. Set min and max so that both parts always work.",
+          "Save what onSizeChange gives you, and pass it back as defaultSize the next time.",
+          "Use orientation=\"vertical\" for one part on top of the other.",
+          "For three parts, put a second one inside the first."
+        ],
+        "accessibility": [
+          "The arrow keys move the line. Home and End move it as far as it goes.",
+          "Screen readers say the label, and how much room the first part has."
+        ]
+      }
+    },
+    {
+      "name": "stat",
+      "type": "registry:ui",
+      "title": "Stat",
+      "description": "One number that matters, how it changed, and how it got there.",
+      "categories": ["content"],
+      "dependencies": ["cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/stat.tsx", "type": "registry:ui" },
+        { "path": "src/ui/chart-parts.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["The few numbers that people open a page for, such as sales, visitors or costs."],
+        "whenNotToUse": [
+          "Many numbers that people compare. Use table.",
+          "How much of a limit is used up. Use meter.",
+          "The parts of a whole. Use pie-chart."
+        ],
+        "rules": [
+          "Pass value as a plain number, and say how it is written in format: format={{ style: \"currency\", currency: \"EUR\" }}.",
+          "change is a share: 0.12 is 12% more, and -0.05 is 5% less. Say in changeText since when: \"since last month\".",
+          "Set goodWhen=\"down\" when less is better, such as for returns or costs.",
+          "Pass history as { label, value } with the oldest first. The last one is the same as value.",
+          "It has no box of its own. Put it in a Card, and a few of them in a grid.",
+          "In another language, set locale, changeText and historyLabel together."
+        ],
+        "accessibility": [
+          "The line is one stop for the Tab key. The arrow keys go from point to point, and screen readers say each of them.",
+          "An arrow says which way the number went, so nobody has to tell the colors apart."
+        ]
+      }
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "How much is used up, and by what. It says so when it is almost full.",
+      "categories": ["feedback"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/meter.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Something with a limit, such as storage, seats or a budget."],
+        "whenNotToUse": [
+          "Something that is on its way to being done, such as an upload. Use progress.",
+          "The parts of a whole without a limit. Use pie-chart."
+        ],
+        "rules": [
+          "Pass one number as value, or the parts that make it up as { label, value }, with the largest first.",
+          "Set max to the limit, and say how the numbers are written in format: format={{ style: \"unit\", unit: \"gigabyte\" }}.",
+          "Say in warning what people can do when it is almost full. It shows up at 90%, or at your warnAt.",
+          "Keep it to about four parts. From the fifth on, they look the same.",
+          "In another language, set locale and text: text={(used, max) => `${used} von ${max}`}."
+        ],
+        "accessibility": [
+          "Screen readers say the label and both numbers, such as \"64 GB of 100 GB\".",
+          "The parts are also a list with their names and numbers, so nobody has to tell the shades apart."
+        ]
+      }
+    },
+    {
+      "name": "progress-ring",
+      "type": "registry:ui",
+      "title": "Progress ring",
+      "description": "Shows how far something is, where a bar has no room.",
+      "categories": ["feedback"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/progress-ring.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["How far something is in a small place, such as a card, a row or a corner."],
+        "whenNotToUse": [
+          "A place with enough room for a bar. Use progress.",
+          "A short wait after a press. Use button with loading.",
+          "A limit that fills up. Use meter."
+        ],
+        "rules": [
+          "value goes from 0 to 100, or to max. Pass null while nobody can tell how far it is.",
+          "Pass label, or aria-label when there is no room for one.",
+          "The percentage is in the middle, and a check mark at the end. Pass children to show something else there.",
+          "Change its size with ringClassName: ringClassName=\"size-24\". Below 40 pixels, the number does not fit any more."
+        ],
+        "accessibility": ["Screen readers can read the label and how far it is."]
+      }
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Gray blocks that keep the place of what is still loading, so that nothing jumps.",
+      "categories": ["feedback"],
+      "dependencies": ["cn@^0.5.2"],
+      "files": [{ "path": "src/ui/skeleton.tsx", "type": "registry:ui" }],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["Something that takes a moment to load, and whose shape is known, such as a profile or a list."],
+        "whenNotToUse": [
+          "The rows of a table. Use table with loading.",
+          "A short wait after a press. Use button with loading.",
+          "Something that nobody can look at yet, such as an upload. Use progress.",
+          "A place with nothing in it. Use empty-state."
+        ],
+        "rules": [
+          "Put the real thing inside when its size is known: <Skeleton loading={loading}><Avatar name={name} /></Skeleton>.",
+          "Use SkeletonText for text that is still on its way, with about as many lines as it will have.",
+          "Put everything that loads together in one SkeletonArea, so that screen readers hear about it once.",
+          "Show the content as soon as it is there. Never keep the gray blocks longer for the look of it."
+        ],
+        "accessibility": [
+          "Screen readers skip the gray blocks. They hear the label of the SkeletonArea instead, so translate that."
+        ]
+      }
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty state",
+      "description": "Fills a place where nothing is yet, and says what to do about it.",
+      "categories": ["feedback"],
+      "dependencies": ["cn@^0.5.2"],
+      "files": [{ "path": "src/ui/empty-state.tsx", "type": "registry:ui" }],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": ["A list, a folder or a page with nothing in it yet.", "A search that found nothing."],
+        "whenNotToUse": ["Something that is still loading. Use skeleton.", "Something that went wrong. Use alert."],
+        "rules": [
+          "Say in title what is missing: \"No invoices yet\". Not \"Oops\" or \"No data\".",
+          "Say in description what will be here, or how to get there.",
+          "Put one main button in children, and at most one more.",
+          "After a search, repeat what people searched for, and offer to clear it.",
+          "Set titleAs so that the title fits the headings around it. Without that, it is an h3."
+        ],
+        "accessibility": ["The title is a real heading, so screen readers find it. They skip the picture."]
       }
     },
     {
