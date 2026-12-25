@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { Meter as MeterPrimitive } from "@base-ui/react/meter";
 import { cn } from "cn";
-import type { AccessibleName } from "@/components/ui/field";
+import type { AccessibleName } from "@/components/ui/field-parts";
 
 export interface MeterPart {
   /** What it is, like "Photos". */

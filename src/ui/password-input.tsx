@@ -12,7 +12,7 @@ import {
   type AccessibleName,
   type FieldProps,
   type TextCheck,
-} from "@/components/ui/field";
+} from "@/components/ui/field-parts";
 
 export type PasswordInputProps = Omit<
   ComponentProps<typeof PasswordPrimitive.Input>,

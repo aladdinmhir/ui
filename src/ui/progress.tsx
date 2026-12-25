@@ -2,7 +2,7 @@
 
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress";
 import { cn } from "cn";
-import type { AccessibleName } from "@/components/ui/field";
+import type { AccessibleName } from "@/components/ui/field-parts";
 
 /** Runs along the bar while nobody knows how long it will take. */
 function run(bar: HTMLDivElement | null) {

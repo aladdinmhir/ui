@@ -6,7 +6,7 @@ import { Fieldset as FieldsetPrimitive } from "@base-ui/react/fieldset";
 import { Radio as RadioPrimitive } from "@base-ui/react/radio";
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
 import { cn } from "cn";
-import { Field, labelClassName, type AccessibleName, type FieldProps } from "@/components/ui/field";
+import { Field, labelClassName, type AccessibleName, type FieldProps } from "@/components/ui/field-parts";
 
 export interface RadioOption<Value extends string = string> {
   value: Value;

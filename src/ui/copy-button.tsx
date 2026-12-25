@@ -10,7 +10,7 @@ import {
   labelClassName,
   type AccessibleName,
   type FieldProps,
-} from "@/components/ui/field";
+} from "@/components/ui/field-parts";
 
 /** Puts a text in the clipboard. Says whether it worked. */
 async function copyText(text: string, near: HTMLElement) {

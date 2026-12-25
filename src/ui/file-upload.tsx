@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Field as FieldPrimitive } from "@base-ui/react/field";
 import { cn } from "cn";
-import { Field, labelClassName, type AccessibleName, type FieldProps } from "@/components/ui/field";
+import { Field, labelClassName, type AccessibleName, type FieldProps } from "@/components/ui/field-parts";
 
 export type FileUploadProps = FieldProps &
   AccessibleName & {

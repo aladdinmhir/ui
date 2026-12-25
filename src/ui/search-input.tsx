@@ -9,7 +9,7 @@ import {
   labelClassName,
   type AccessibleName,
   type FieldProps,
-} from "@/components/ui/field";
+} from "@/components/ui/field-parts";
 import { Keys } from "@/components/ui/keys";
 
 export type SearchInputProps = Omit<

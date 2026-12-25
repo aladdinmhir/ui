@@ -6,7 +6,7 @@ import { Fieldset as FieldsetPrimitive } from "@base-ui/react/fieldset";
 import { Radio as RadioPrimitive } from "@base-ui/react/radio";
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
 import { cn } from "cn";
-import { Field, labelClassName, type AccessibleName, type FieldProps } from "@/components/ui/field";
+import { Field, labelClassName, type AccessibleName, type FieldProps } from "@/components/ui/field-parts";
 
 const star =
   "M12 3.4c.36 0 .7.2.86.54l2.16 4.4 4.86.72c.8.12 1.1 1.1.53 1.66l-3.5 3.42.82 4.83c.14.78-.69 1.39-1.4 1.02L12 17.7l-4.33 2.3c-.71.36-1.54-.25-1.4-1.03l.82-4.83-3.5-3.42a.97.97 0 0 1 .53-1.66l4.86-.71 2.16-4.4c.17-.35.5-.55.86-.55Z";

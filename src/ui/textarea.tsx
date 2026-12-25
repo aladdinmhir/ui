@@ -10,7 +10,7 @@ import {
   type AccessibleName,
   type FieldProps,
   type TextCheck,
-} from "@/components/ui/field";
+} from "@/components/ui/field-parts";
 import { scrollClassName } from "@/components/ui/scroll";
 
 export type TextareaProps = Omit<ComponentProps<"textarea">, "className" | "aria-label"> &

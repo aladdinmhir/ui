@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch";
 import { cn } from "cn";
-import { keepTicks } from "@/components/ui/field";
+import { keepTicks } from "@/components/ui/field-parts";
 
 export type SwitchProps = Omit<
   SwitchPrimitive.Root.Props,

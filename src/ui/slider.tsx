@@ -2,7 +2,7 @@
 
 import { Slider as SliderPrimitive } from "@base-ui/react/slider";
 import { cn } from "cn";
-import { Field, labelClassName, type AccessibleName, type FieldProps } from "@/components/ui/field";
+import { Field, labelClassName, type AccessibleName, type FieldProps } from "@/components/ui/field-parts";
 
 export type SliderProps<Value extends number | readonly number[] = number> = Omit<
   SliderPrimitive.Root.Props<Value>,

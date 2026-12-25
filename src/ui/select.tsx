@@ -9,7 +9,7 @@ import {
   labelClassName,
   type AccessibleName,
   type FieldProps,
-} from "@/components/ui/field";
+} from "@/components/ui/field-parts";
 import { scrollClassName } from "@/components/ui/scroll";
 
 export interface SelectOption<Value extends string = string> {

@@ -5,7 +5,13 @@ import { Field as FieldPrimitive } from "@base-ui/react/field";
 // Base UI still calls the search field a preview, so read its changelog before you update.
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { cn } from "cn";
-import { Field, labelClassName, type AccessibleName, type FieldProps, type TextCheck } from "@/components/ui/field";
+import {
+  Field,
+  labelClassName,
+  type AccessibleName,
+  type FieldProps,
+  type TextCheck,
+} from "@/components/ui/field-parts";
 import { scrollClassName } from "@/components/ui/scroll";
 import { search } from "@/components/ui/search";
 

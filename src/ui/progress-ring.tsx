@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress";
 import { cn } from "cn";
-import type { AccessibleName } from "@/components/ui/field";
+import type { AccessibleName } from "@/components/ui/field-parts";
 
 export type ProgressRingProps = Omit<
   ProgressPrimitive.Root.Props,

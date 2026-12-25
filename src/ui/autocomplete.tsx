@@ -11,7 +11,7 @@ import {
   type AccessibleName,
   type FieldProps,
   type TextCheck,
-} from "@/components/ui/field";
+} from "@/components/ui/field-parts";
 import { scrollClassName } from "@/components/ui/scroll";
 import { search, type Findable } from "@/components/ui/search";
 

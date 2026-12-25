@@ -10,7 +10,7 @@ import {
   type AccessibleName,
   type FieldProps,
   type TextCheck,
-} from "@/components/ui/field";
+} from "@/components/ui/field-parts";
 
 export type InputProps = Omit<
   ComponentProps<typeof FieldPrimitive.Control>,

@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { Field as FieldPrimitive } from "@base-ui/react/field";
 import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field";
-import { Field, labelClassName, type AccessibleName, type FieldProps } from "@/components/ui/field";
+import { Field, labelClassName, type AccessibleName, type FieldProps } from "@/components/ui/field-parts";
 
 export type NumberInputProps = Omit<
   NumberFieldPrimitive.Root.Props,

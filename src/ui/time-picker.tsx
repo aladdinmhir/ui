@@ -10,7 +10,7 @@ import {
   labelClassName,
   type AccessibleName,
   type FieldProps,
-} from "@/components/ui/field";
+} from "@/components/ui/field-parts";
 import { scrollClassName } from "@/components/ui/scroll";
 
 /** What people read when they type something else. Translate them with the rest of your app. */

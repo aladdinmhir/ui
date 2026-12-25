@@ -36,7 +36,7 @@ npx shadcn@latest add aladdinmhir/ui/theme
 ```
 
 > [!TIP]
-> Already using shadcn/ui? Some files have the same name, like `button` and `field`. The command asks before it replaces one. To keep both, give ours a folder of their own, like `--path src/components/ours`. Then replace `@/components/ui/` with `@/components/ours/` in that folder, so that our files don't pick up shadcn's.
+> Already using shadcn/ui? Some files have the same name, like `button` and `dialog`. The command asks before it replaces one. To keep both, give ours a folder of their own, like `--path src/components/ours`. Then replace `@/components/ui/` with `@/components/ours/` in that folder, so that our files don't pick up shadcn's.
 
 ## What's inside
 

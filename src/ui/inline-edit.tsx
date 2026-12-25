@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "cn";
-import type { TextCheck } from "@/components/ui/field";
+import type { TextCheck } from "@/components/ui/field-parts";
 
 export interface InlineEditProps {
   /** What the text is, such as "Project name". Screen readers say it before the text. */

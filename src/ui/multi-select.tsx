@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import { Combobox } from "@base-ui/react/combobox";
 import { Field as FieldPrimitive } from "@base-ui/react/field";
 import { cn } from "cn";
-import { Field, labelClassName, type AccessibleName, type FieldProps } from "@/components/ui/field";
+import { Field, labelClassName, type AccessibleName, type FieldProps } from "@/components/ui/field-parts";
 import { scrollClassName } from "@/components/ui/scroll";
 import { search, type Findable } from "@/components/ui/search";
 import { ChipsBox } from "@/components/ui/chips";

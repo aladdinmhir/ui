@@ -10,7 +10,7 @@ import {
   labelClassName,
   type AccessibleName,
   type FieldProps,
-} from "@/components/ui/field";
+} from "@/components/ui/field-parts";
 
 /** Both days belong to it. */
 export interface DateRange {

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { DirectionProvider } from "@base-ui/react/direction-provider";
 import { Field as FieldPrimitive } from "@base-ui/react/field";
 import { OTPField as OTPFieldPrimitive } from "@base-ui/react/otp-field";
-import { Field, labelClassName, type AccessibleName, type FieldProps } from "@/components/ui/field";
+import { Field, labelClassName, type AccessibleName, type FieldProps } from "@/components/ui/field-parts";
 
 export type CodeInputProps = Omit<
   OTPFieldPrimitive.Root.Props,

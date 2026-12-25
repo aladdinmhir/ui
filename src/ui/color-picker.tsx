@@ -11,7 +11,7 @@ import {
   labelClassName,
   type AccessibleName,
   type FieldProps,
-} from "@/components/ui/field";
+} from "@/components/ui/field-parts";
 
 /** The words inside. Translate them with the rest of your app. */
 const words = {
