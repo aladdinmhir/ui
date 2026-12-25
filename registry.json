@@ -1007,7 +1007,8 @@
         "whenNotToUse": [
           "Parts of almost the same size, when it matters which one is bigger. Use table.",
           "How much of a limit is used up. Use meter.",
-          "Answers where people could pick more than one. They do not add up to a whole."
+          "Answers where people could pick more than one. They do not add up to a whole.",
+          "How the parts change from day to day. Use stacked-area-chart."
         ],
         "rules": [
           "Say in label what all the parts are together, such as \"visitors this month\". It comes right after the total.",
@@ -1020,6 +1021,47 @@
         "accessibility": [
           "The list next to the pie has every name, number and share. Nobody needs a mouse or the colors to read it.",
           "Slices that touch get colors that color-blind people can tell apart too."
+        ]
+      }
+    },
+    {
+      "name": "stacked-area-chart",
+      "type": "registry:ui",
+      "title": "Stacked area chart",
+      "description": "How much there was each day, and what it was made of. People pick how far back it goes.",
+      "categories": ["charts"],
+      "dependencies": ["@base-ui/react@^1.10.0", "cn@^0.5.2"],
+      "files": [
+        { "path": "src/ui/stacked-area-chart.tsx", "type": "registry:ui" },
+        { "path": "src/ui/chart-parts.tsx", "type": "registry:ui" },
+        { "path": "src/ui/chart-plot.tsx", "type": "registry:ui" },
+        { "path": "src/ui/select.tsx", "type": "registry:ui" },
+        { "path": "src/ui/field.tsx", "type": "registry:ui" },
+        { "path": "src/ui/scroll.tsx", "type": "registry:ui" }
+      ],
+      "meta": {
+        "platforms": ["web"],
+        "whenToUse": [
+          "How much there was each day over weeks or months, and what it was made of: visitors by device, sales by product.",
+          "A dashboard where people pick how far back they look."
+        ],
+        "whenNotToUse": [
+          "Exact numbers that people look up or compare. Use table.",
+          "How a whole splits into parts at one moment. Use pie-chart.",
+          "How often something happened over a whole year. Use contribution-graph.",
+          "Numbers that make no sense added up, such as the temperature in three cities."
+        ],
+        "rules": [
+          "Pass one date for each day, from the first to the last, like \"2026-12-24\". Leave no day out.",
+          "Each part in series needs one value for every date, in the same order, and never below zero.",
+          "Put the part that matters most first. It is at the bottom, where changes are the easiest to see.",
+          "When parts can come and go, set color on each one. Then a part keeps its color.",
+          "Leave series undefined while it loads.",
+          "In another language, set locale, ranges and rangeLabel together."
+        ],
+        "accessibility": [
+          "All the days are one stop for the Tab key. The arrow keys go from day to day, and screen readers say the date, the total and every part.",
+          "The bubble and the names below the chart say in words what the colors mean."
         ]
       }
     },

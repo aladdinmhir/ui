@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type ReactNode, type RefObject } from "react";
+import { Fragment, useEffect, type ReactNode, type RefObject } from "react";
 import { cn } from "cn";
 
 // What our charts have in common.
@@ -49,7 +49,9 @@ export function ChartTotal({ id, value, children, className }: ChartTotalProps) 
 
 export interface ChartBubbleProps {
   value: string;
-  children: ReactNode;
+  children?: ReactNode;
+  /** When there are several numbers in one spot, each gets a line. */
+  rows?: readonly { name: string; value: string; color: ChartColor }[];
   /**
    * How far to the right the spot is, from 0 to 1. At the sides, the bubble leans to the middle,
    * so it doesn't stick out of the chart.
@@ -58,7 +60,7 @@ export interface ChartBubbleProps {
 }
 
 /** Says what's under the mouse, a finger or the keyboard. It sits on top of the box that it's in. */
-export function ChartBubble({ value, children, share = 0.5 }: ChartBubbleProps) {
+export function ChartBubble({ value, children, rows, share = 0.5 }: ChartBubbleProps) {
   return (
     <>
       <div
@@ -68,6 +70,20 @@ export function ChartBubble({ value, children, share = 0.5 }: ChartBubbleProps) 
         <div className="origin-bottom rounded-lg bg-primary px-2.5 py-1.5 text-xs text-primary-foreground shadow-lg forced-colors:border transition-[opacity,scale] duration-150 ease-[cubic-bezier(0.3,1.4,0.5,1)] motion-reduce:transition-none starting:scale-90 starting:opacity-0">
           <span className="block text-sm font-semibold">{value}</span>
           <span className="opacity-75">{children}</span>
+          {rows && (
+            <span className="mt-1 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-0.5">
+              {rows.map(({ name, value, color }) => (
+                <Fragment key={name}>
+                  <span
+                    style={{ background: colorOf(color) }}
+                    className="size-2.5 rounded-[32%] forced-color-adjust-none"
+                  />
+                  <span className="opacity-75">{name}</span>
+                  <span className="pl-2 text-right font-semibold tabular-nums">{value}</span>
+                </Fragment>
+              ))}
+            </span>
+          )}
         </div>
       </div>
       <span className="absolute bottom-full left-1/2 mb-[3px] size-2.5 -translate-x-1/2 rotate-45 rounded-[0.125rem] bg-primary" />
