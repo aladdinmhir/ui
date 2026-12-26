@@ -1,4 +1,4 @@
-# aladdinmhir/ui
+# aladdinmhir/Bloopy-ui
 
 Accessible React components, charts and blocks that you copy into your project and make your own. Built on [Base UI](https://base-ui.com) and [Tailwind CSS](https://tailwindcss.com). **Free and open source.**
 
@@ -18,7 +18,7 @@ npx shadcn@latest init -d
 Then add what you need. The code lands in your project, and it's yours to change.
 
 ```bash
-npx shadcn@latest add aladdinmhir/ui/input
+npx shadcn@latest add aladdinmhir/Bloopy-ui/input
 ```
 
 ```tsx
@@ -32,7 +32,7 @@ export function WorkEmail() {
 Want our colors and corners too? Add the theme. Without it, everything uses the colors your project already has.
 
 ```bash
-npx shadcn@latest add aladdinmhir/ui/theme
+npx shadcn@latest add aladdinmhir/Bloopy-ui/theme
 ```
 
 > [!TIP]
@@ -40,7 +40,7 @@ npx shadcn@latest add aladdinmhir/ui/theme
 
 ## What's inside
 
-Every name leads to its code. The name of the file is also the name you install: `date-picker.tsx` is `aladdinmhir/ui/date-picker`.
+Every name leads to its code. The name of the file is also the name you install: `date-picker.tsx` is `aladdinmhir/Bloopy-ui/date-picker`.
 
 | Kind | What you get |
 | --- | --- |
@@ -60,7 +60,7 @@ Each one has a complete example in [`src/examples`](./src/examples) or [`src/blo
 Every component comes with notes: when to use it, when not to, the rules to follow, and how it works with a keyboard and a screen reader. They are in [`registry.json`](./registry.json), and your agent can read them for any component:
 
 ```bash
-npx shadcn@latest view aladdinmhir/ui/button
+npx shadcn@latest view aladdinmhir/Bloopy-ui/button
 ```
 
 ## Contributing

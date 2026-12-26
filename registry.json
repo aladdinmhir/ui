@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "ui",
-  "homepage": "https://github.com/aladdinmhir/ui",
+  "homepage": "https://github.com/aladdinmhir/Bloopy-ui",
   "items": [
     {
       "name": "theme",

@@ -1,14 +1,14 @@
 # Contributing
 
-Thanks for helping out. Before you start on something bigger, please look through the open issues and pull requests, or [open an issue](https://github.com/aladdinmhir/ui/issues/new/choose) first. That way nobody does the same work twice.
+Thanks for helping out. Before you start on something bigger, please look through the open issues and pull requests, or [open an issue](https://github.com/aladdinmhir/Bloopy-ui/issues/new/choose) first. That way nobody does the same work twice.
 
 ## Set it up
 
 You need Node.js 22 or newer.
 
 ```bash
-git clone https://github.com/your-username/ui.git
-cd ui
+git clone https://github.com/your-username/Bloopy-ui.git
+cd Bloopy-ui
 npm install
 npm run dev
 ```
